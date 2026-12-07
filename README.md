@@ -24,4 +24,4 @@
 
 1. Склонируй репозиторий:
    ```bash
-   git clone https://github.com/ТВОЙ_НИКНЕЙМ/sait.git
+   git clone https://github.com/ТВОЙ_НИКНЕЙМ/TextKit.git

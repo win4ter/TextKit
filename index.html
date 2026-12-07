@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TextKit — редактор и счетчик текста</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✍️</text></svg>" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-icon">✍️</span>
+      <span class="brand-name">TextKit</span>
+      <span class="version-badge">v2.0</span>
+    </div>
+    <div class="top-actions">
+      <div class="limit-selector">
+        <label for="char-limit">Лимит:</label>
+        <select id="char-limit">
+          <option value="0">Без лимита</option>
+          <option value="280">Twitter (280)</option>
+          <option value="4096">Telegram (4096)</option>
+          <option value="2200">Instagram (2200)</option>
+          <option value="1000">SMS (1000)</option>
+        </select>
+      </div>
+      <button id="theme-toggle" class="icon-btn" title="Сменить тему">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="app-layout">
+    <!-- Левая панель -->
+    <aside class="sidebar">
+      <div class="tool-group">
+        <h3>Регистр</h3>
+        <div class="btn-grid">
+          <button data-action="upper" title="ВСЕ БУКВЫ БОЛЬШИЕ">ВЕРХНИЙ</button>
+          <button data-action="lower" title="все буквы маленькие">нижний</button>
+          <button data-action="title" title="Каждое Слово С Большой Буквы">С Заглавных</button>
+          <button data-action="sentence" title="Как в обычном предложении.">По предложениям</button>
+        </div>
+      </div>
+
+      <div class="tool-group">
+        <h3>Очистка</h3>
+        <div class="btn-grid">
+          <button data-action="clean-spaces">Пробелы</button>
+          <button data-action="clean-newlines">Переносы</button>
+          <button data-action="clean-empty">Пустые строки</button>
+          <button data-action="clean-html">HTML теги</button>
+        </div>
+      </div>
+
+      <div class="tool-group">
+        <h3>Сортировка</h3>
+        <div class="btn-grid">
+          <button data-action="sort-asc">А-Я (По возрастанию)</button>
+          <button data-action="sort-desc">Я-А (По убыванию)</button>
+          <button data-action="unique" class="span-2">Убрать дубликаты</button>
+        </div>
+      </div>
+
+      <div class="tool-group">
+        <h3>Генерация</h3>
+        <div class="btn-grid">
+          <button data-action="lorem" class="span-2">Сгенерировать Lorem Ipsum</button>
+        </div>
+      </div>
+
+      <div class="tool-group">
+        <h3>Кодирование</h3>
+        <div class="btn-grid">
+          <button data-action="base64-encode">В Base64</button>
+          <button data-action="base64-decode">Из Base64</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Основная зона -->
+    <main class="main-content">
+      
+      <!-- Поиск и замена -->
+      <div class="find-replace-bar">
+        <input type="text" id="find-input" placeholder="Найти..." />
+        <input type="text" id="replace-input" placeholder="Заменить на..." />
+        <button id="btn-replace" class="btn-secondary">Заменить</button>
+      </div>
+
+      <div class="editor-wrap">
+        <div class="editor-toolbar">
+          <div class="toolbar-group">
+            <button id="btn-paste" class="btn-secondary">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect></svg>
+              Вставить
+            </button>
+            <button id="btn-copy" class="btn-secondary">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+              Копировать
+            </button>
+            <button id="btn-download" class="btn-secondary">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+              Скачать
+            </button>
+          </div>
+          <button id="btn-clear" class="btn-danger">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+            Очистить
+          </button>
+        </div>
+
+        <div class="textarea-wrapper">
+          <textarea id="text-input" spellcheck="false" placeholder="Начните печатать или вставьте текст сюда..."></textarea>
+          <div class="autosave-indicator" id="autosave-indicator">Сохранено</div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Футер со статистикой -->
+  <footer class="stats-footer">
+    <div class="stat-group">
+      <div class="stat-item" id="stat-chars-box">
+        <span class="stat-label">Символы</span>
+        <span class="stat-value" id="stat-chars">0</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-label">Без пробелов</span>
+        <span class="stat-value" id="stat-chars-nospace">0</span>
+      </div>
+    </div>
+    <div class="stat-group">
+      <div class="stat-item">
+        <span class="stat-label">Слова</span>
+        <span class="stat-value" id="stat-words">0</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-label">Абзацы</span>
+        <span class="stat-value" id="stat-paragraphs">0</span>
+      </div>
+    </div>
+    <div class="stat-group">
+      <div class="stat-item highlight">
+        <span class="stat-label">Время чтения</span>
+        <span class="stat-value" id="stat-time">0 сек</span>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast">Готово!</div>
+
+  <script src="main.js"></script>
+</body>
+</html>
